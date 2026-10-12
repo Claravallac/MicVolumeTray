@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0A1A33">
 <title>Mic Volume Tray — volume do microfone na bandeja do Windows</title>
-<meta name="description" content="Mostra o volume e o nível da sua voz no ícone da bandeja do Windows. Role a roda do mouse para ajustar e clique com o botão do meio para silenciar.">
+<meta name="description" content="Mostra o volume e o nível da sua voz no ícone da bandeja do Windows, controla o volume de cada app e protege seus ouvidos: apps e jogos novos não começam mais em 100%.">
 <meta property="og:title" content="Mic Volume Tray">
-<meta property="og:description" content="O volume do microfone, no ícone da bandeja do Windows.">
+<meta property="og:description" content="O volume do microfone no ícone da bandeja do Windows, com volume por app e protetor de ouvidos.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
@@ -192,21 +192,68 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--ink2);fo
 .foot{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 
+
+/* ---------- protetor de ouvidos + volume dos apps ---------- */
+.fly-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:6px;color:rgba(255,255,255,.7);text-decoration:none;transition:background .12s,color .12s}
+.fly-ic:first-of-type{margin-left:2px}
+a.fly-ic:hover{background:rgba(255,255,255,.12);color:#fff}
+.fly-ic svg{width:16px;height:16px}
+.fly-head output{margin-left:auto;margin-right:2px}
+.apps-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
+.mini{margin:0 0 20px;padding:0;list-style:none;counter-reset:m}
+.mini li{counter-increment:m;position:relative;padding:0 0 24px 56px}
+.mini li::before{content:counter(m);position:absolute;left:0;top:0;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--signal);color:#06182E;font-weight:700}
+.mini h3{margin:0 0 4px;font-size:1.15rem}
+.mini p{margin:0;color:var(--ink2);max-width:46ch}
+.appwin{padding:20px;border-radius:14px;background:#171717;border:1px solid rgba(255,255,255,.12);color:#fff;font-family:var(--win);box-shadow:0 30px 60px -28px rgba(0,0,0,.7)}
+.aw-title span{display:block;font-size:1.45rem;font-weight:600;line-height:1.2}
+.aw-title small{display:block;color:rgba(255,255,255,.6);font-size:.8rem}
+.aw-card{margin-top:14px;border:1px solid #3a3a3a;border-radius:6px;background:#2b2b2b}
+.aw-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px}
+.aw-row+.aw-row{border-top:1px solid #3a3a3a}
+.aw-row b{display:block;font-weight:500;font-size:.95rem}
+.aw-row small{display:block;color:rgba(255,255,255,.6);font-size:.78rem}
+.sw-toggle{flex:none;position:relative;width:40px;height:20px;padding:0;border-radius:10px;border:1px solid #cfcfcf;background:transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.sw-toggle i{position:absolute;top:3px;left:4px;width:12px;height:12px;border-radius:50%;background:#cfcfcf;transition:left .15s,background .15s}
+.sw-toggle[aria-checked=true]{background:var(--signal);border-color:var(--signal)}
+.sw-toggle[aria-checked=true] i{left:24px;background:#000}
+.aw-cap{display:flex;align-items:center;gap:10px;width:210px;max-width:52%}
+.aw-cap output{flex:none;width:2.6em;text-align:right;font-variant-numeric:tabular-nums;font-size:.9rem}
+.aw-card.off .aw-cap{opacity:.45}
+.aw-h{margin:18px 0 0;font-size:.95rem;font-weight:600}
+.aw-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;max-height:276px;overflow:auto}
+.aw-list li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"m n p" "m s s";column-gap:10px;align-items:center;padding:8px 14px 6px 10px;border:1px solid #3a3a3a;border-radius:6px;background:#2b2b2b}
+.aw-m{grid-area:m;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:#fff;cursor:pointer}
+.aw-m:hover{background:rgba(255,255,255,.1)}
+.aw-m svg{width:18px;height:18px}
+.aw-n{grid-area:n;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aw-p{grid-area:p;font-size:.8rem;color:rgba(255,255,255,.65);font-variant-numeric:tabular-nums}
+.aw-list input[type=range]{grid-area:s}
+.aw-list li.muted .aw-m{color:var(--hot)}
+.aw-list li.muted input[type=range]{opacity:.5}
+.aw-list li.fresh{animation:awin .35s ease-out}
+@keyframes awin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.aw-sim{margin-top:14px}
+.aw-toast{min-height:1.5em;margin:12px 0 0;font-size:.86rem;color:var(--signal)}
+.aw-toast.bad{color:var(--hot)}
+
 /* ---------- responsivo ---------- */
 @media (max-width:940px){
   .hero{grid-template-columns:1fr;gap:40px;padding-bottom:56px}
+  .apps-grid{grid-template-columns:1fr;gap:36px}
   .feat{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:560px){
   .nav{gap:16px}
-  .nav a:nth-child(3){display:none}
+  .nav a:nth-child(2),.nav a:nth-child(4){display:none}
   .tb-left,.tb-sys:nth-child(3){display:none}
   .taskbar{justify-content:flex-end}
   .screen{aspect-ratio:auto;height:340px}
   section{padding:56px 0}
 }
 @media (prefers-reduced-motion:reduce){
+  .aw-list li.fresh{animation:none}
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
 }
@@ -219,6 +266,7 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--ink2);fo
     <a class="brand" href="#"><img src="assets/icon-256.png" alt="" width="36" height="36">Mic Volume Tray</a>
     <nav class="nav" aria-label="Seções">
       <a href="#recursos">Recursos</a>
+      <a href="#apps">Protetor de ouvidos</a>
       <a href="#instalar">Instalar</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
@@ -245,7 +293,7 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--ink2);fo
           document.getElementById("heroTitle").textContent = t[Math.floor(Math.random() * t.length)];
         })();
         </script>
-        <p class="lead">O Mic Volume Tray mostra o volume e o nível da sua voz direto na barra de tarefas do Windows. Role a roda do mouse para ajustar e clique com o botão do meio para silenciar.</p>
+        <p class="lead">O Mic Volume Tray mostra o volume e o nível da sua voz direto na barra de tarefas do Windows. Role a roda do mouse para ajustar e clique com o botão do meio para silenciar. E apps e jogos novos não começam mais gritando no seu ouvido: o protetor de ouvidos limita o volume deles.</p>
         <a class="btn" id="dl" href="#instalar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
           Baixar para Windows
@@ -261,6 +309,8 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--ink2);fo
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>
               <span>Microfone</span>
               <output id="pct" for="vol">72%</output>
+              <a class="fly-ic" href="#apps" title="Volume dos apps" aria-label="Volume dos apps e protetor de ouvidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></a>
+              <span class="fly-ic" title="Configurações" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
             </div>
             <div class="fly-row">
               <button class="fly-mute" id="muteBtn" type="button" aria-pressed="false" aria-label="Silenciar microfone">
@@ -323,6 +373,8 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--ink2);fo
       <h2>Tudo o que você faz com o microfone, sem abrir configurações.</h2>
       <p class="sec-lead">Fica na bandeja, perto do relógio. O ícone é o próprio painel de controle.</p>
       <ul class="feat">
+        <li><h3>Protetor de ouvidos</h3><p>Programas e jogos que você nunca abriu antes têm o volume limitado ao teto que você escolher, em vez de começar em 100%. Só baixa, nunca sobe, e depois da primeira vez o app é lembrado. <a href="#apps">Veja como funciona</a>.</p></li>
+        <li><h3>Volume de cada app</h3><p>Uma janela mostra todos os apps tocando agora, cada um com volume e mudo próprios. Abra pelo botão do alto-falante no painel, pelo menu do ícone ou pela tela principal.</p></li>
         <li><h3>Volume sempre à vista</h3><p>O número no ícone é o volume atual do microfone. Role a roda do mouse sobre ele para subir ou descer.</p></li>
         <li><h3>Medidor ao vivo</h3><p>Uma barra sob o número acompanha o nível da sua voz. Se o som estourar, o número fica vermelho.</p></li>
         <li><h3>Mudo com um clique</h3><p>Clique com o botão do meio no ícone para silenciar ou reativar. Um som avisa a mudança e o número fica rosa enquanto o microfone está mudo.</p></li>
@@ -331,7 +383,37 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--ink2);fo
         <li><h3>Sete estilos de barra</h3><p>Barra, Grossa, Segmentada, Colorida, Central, Bolinhas ou Microfone. Teste todos na demonstração acima.</p></li>
         <li><h3>Combina com o Windows</h3><p>Segue o tema claro ou escuro e a cor de destaque do sistema. Pode abrir junto com o Windows, só na bandeja.</p></li>
         <li><h3>Ícone sempre visível</h3><p>Uma opção evita que o Windows esconda o ícone no menu de ícones ocultos.</p></li>
+        <li><h3>Fixe o volume</h3><p>Um botão ao lado do número do volume trava o microfone no nível de agora: nem o Windows nem outros programas conseguem mexer. Clique de novo para soltar.</p></li>
+        <li><h3>Atualização com aviso</h3><p>Ao abrir o programa, inclusive quando o Windows liga, ele procura uma versão nova. Se houver, aparece uma notificação do Windows e uma bolinha vermelha no botão Preferências.</p></li>
       </ul>
+    </section>
+
+    <section id="apps">
+      <h2>Apps e jogos novos não começam mais gritando no seu ouvido.</h2>
+      <p class="sec-lead">O Windows coloca todo programa novo em 100% no mixer. O protetor de ouvidos segura esse primeiro volume no teto que você escolher, e você controla o volume de cada app numa janela só.</p>
+      <div class="apps-grid">
+        <div class="apps-copy">
+          <ol class="mini">
+            <li><h3>Escolha o teto</h3><p>Ligue o protetor e defina o volume máximo da primeira vez, por exemplo 30%.</p></li>
+            <li><h3>Abra o jogo</h3><p>Quando um programa que o Mic Volume Tray ainda não conhece abre áudio, o volume dele é baixado até o teto. Um aviso na bandeja diz qual app foi limitado.</p></li>
+            <li><h3>Ele é lembrado</h3><p>Da segunda vez em diante o app é deixado em paz. O protetor só baixa: um volume que já esteja mais baixo que o teto não é mexido.</p></li>
+          </ol>
+          <p class="demo-tip">Experimente ao lado: clique em <strong>Abrir um app novo</strong> com o protetor ligado e depois desligado, e veja a diferença. Os controles de cada app funcionam de verdade.</p>
+        </div>
+        <div class="appwin" id="appwin" role="group" aria-label="Demonstração da janela Volume dos apps">
+          <div class="aw-title"><span>Volume dos apps</span><small>Protetor de ouvidos</small></div>
+          <div class="aw-card" id="awCard">
+            <div class="aw-row"><div><b>Proteger meus ouvidos</b><small>Apps novos começam no teto, não em 100%</small></div>
+              <button class="sw-toggle" id="awProt" type="button" role="switch" aria-checked="true" aria-label="Proteger meus ouvidos"><i></i></button></div>
+            <div class="aw-row"><div><b>Volume máximo</b><small>Na 1ª vez que o app toca</small></div>
+              <div class="aw-cap"><input id="awCap" type="range" min="0" max="100" value="30" aria-label="Volume máximo para apps novos"><output id="awCapOut" for="awCap">30%</output></div></div>
+          </div>
+          <h3 class="aw-h">Apps tocando agora</h3>
+          <ul class="aw-list" id="awList"></ul>
+          <button class="chip aw-sim" id="awSim" type="button">Abrir um app novo</button>
+          <p class="aw-toast" id="awToast" role="status" aria-live="polite"></p>
+        </div>
+      </div>
     </section>
 
     <section id="instalar">
@@ -349,7 +431,19 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--ink2);fo
       <h2 style="margin-bottom:28px">Dúvidas rápidas</h2>
       <details>
         <summary>Como atualizo para uma versão nova?</summary>
-        <div class="ans"><p>O programa procura versões novas sozinho ao abrir e a cada 4 horas. Quando houver uma, aparece um aviso na bandeja e o item “Atualizar para a versão…” no menu do ícone. Você também pode ir em Preferências, seção Atualizações, e clicar em Verificar. O instalador fecha o programa, atualiza por cima da versão antiga, mantém suas preferências e abre o programa de novo.</p><p>Se preferir, baixe o instalador mais recente neste site e abra.</p></div>
+        <div class="ans"><p>O programa procura versões novas sozinho toda vez que abre, inclusive quando abre junto com o Windows (se a internet ainda não subiu, ele tenta de novo em alguns segundos), e depois a cada 4 horas. Quando houver uma, aparece uma notificação do Windows, uma bolinha vermelha no botão Preferências e o item “Atualizar para a versão…” no menu do ícone. Você também pode ir em Preferências, seção Atualizações, e clicar em Verificar. O instalador fecha o programa, atualiza por cima da versão antiga, mantém suas preferências e abre o programa de novo.</p><p>Se preferir, baixe o instalador mais recente neste site e abra.</p></div>
+      </details>
+      <details>
+        <summary>O que o protetor de ouvidos faz, exatamente?</summary>
+        <div class="ans"><p>Ele guarda a lista dos programas que já tocaram áudio com o Mic Volume Tray aberto. Quando um programa que não está na lista abre áudio, o volume dele no mixer é baixado até o teto que você escolheu (padrão 30%). Depois disso o programa entra na lista e o volume dele nunca mais é mexido pelo protetor. Ele só baixa; se o app já abrir abaixo do teto, nada muda.</p><p>O som do próprio Mic Volume Tray (como “Ouvir meu microfone”) e os sons do sistema ficam de fora.</p></div>
+      </details>
+      <details>
+        <summary>Ao ligar o protetor, ele mexe nos apps que eu já uso?</summary>
+        <div class="ans"><p>Ao ligar, tudo o que está tocando naquele momento é marcado como conhecido, sem alterar o volume. Apps que você já usava, mas que estavam fechados, contam como novos uma vez: se estiverem acima do teto, serão baixados na primeira vez que tocarem. Em Preferências, a opção “Apps já conhecidos” mostra quantos estão na lista e permite esquecê-los todos.</p></div>
+      </details>
+      <details>
+        <summary>Como fixo o volume do microfone?</summary>
+        <div class="ans"><p>Na tela principal, clique no botão “Fixar volume”, ao lado do número do volume. O microfone fica travado no nível de agora e o botão passa a dizer “Volume fixado”; clique de novo para soltar. A mesma opção existe nas Preferências e no menu do ícone.</p></div>
       </details>
       <details>
         <summary>O ícone sumiu da bandeja. E agora?</summary>
@@ -523,6 +617,80 @@ const REPO_MANUAL = "Claravallac/MicVolumeTray";
   }
   tick();
   setInterval(tick, 1000);
+})();
+
+/* ---------------- demonstração: protetor de ouvidos + volume dos apps ---------------- */
+(function () {
+  const list = document.getElementById("awList");
+  if (!list) return;
+  const prot = document.getElementById("awProt"), cap = document.getElementById("awCap"), capOut = document.getElementById("awCapOut");
+  const card = document.getElementById("awCard"), sim = document.getElementById("awSim"), toast = document.getElementById("awToast");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';
+  const MUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>';
+  const pool = ["Elden Ring", "Counter-Strike 2", "Minecraft", "Cyberpunk 2077", "Hades", "Baldur's Gate 3"];
+  const apps = [{ n: "Chrome", v: 45, m: false }, { n: "Discord", v: 60, m: false }, { n: "Spotify", v: 35, m: false }];
+  let on = true, limit = 30, used = 0, toastTimer = null;
+
+  function say(t, bad) {
+    toast.textContent = t; toast.classList.toggle("bad", !!bad);
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.textContent = ""; }, 5000);
+  }
+
+  function row(a, fresh) {
+    const li = document.createElement("li");
+    if (fresh) li.className = "fresh";
+    li.innerHTML = '<button type="button" class="aw-m"></button><span class="aw-n"></span><span class="aw-p"></span><input type="range" min="0" max="100">';
+    const m = li.querySelector(".aw-m"), n = li.querySelector(".aw-n"), p = li.querySelector(".aw-p"), r = li.querySelector("input");
+    n.textContent = a.n;
+    r.setAttribute("aria-label", "Volume de " + a.n);
+    a.upd = function () {
+      r.value = a.v; r.style.setProperty("--p", a.v + "%");
+      p.textContent = a.m ? "mudo" : a.v + "%";
+      m.innerHTML = a.m ? MUT : SPK;
+      m.setAttribute("aria-label", (a.m ? "Reativar " : "Silenciar ") + a.n);
+      m.setAttribute("aria-pressed", a.m);
+      li.classList.toggle("muted", a.m);
+    };
+    r.addEventListener("input", () => { a.v = +r.value; a.upd(); });
+    m.addEventListener("click", () => { a.m = !a.m; a.upd(); });
+    a.el = li; a.upd();
+    return li;
+  }
+
+  apps.forEach(a => list.appendChild(row(a, false)));
+
+  function setCap() { limit = +cap.value; capOut.textContent = limit + "%"; cap.style.setProperty("--p", limit + "%"); }
+  cap.addEventListener("input", setCap); setCap();
+
+  prot.addEventListener("click", () => {
+    on = !on;
+    prot.setAttribute("aria-checked", on);
+    card.classList.toggle("off", !on);
+    cap.disabled = !on;
+  });
+
+  sim.addEventListener("click", () => {
+    if (apps.length >= 8) { const old = apps.splice(3, 1)[0]; old.el.remove(); }
+    const name = pool[used++ % pool.length];
+    const a = { n: name, v: 100, m: false };
+    apps.push(a);
+    list.appendChild(row(a, true));
+    list.scrollTop = list.scrollHeight;
+    if (on && limit < 100) {
+      const t0 = performance.now(), dur = reduce ? 0 : 450;
+      (function step(t) {
+        const k = dur ? Math.min(1, (t - t0) / dur) : 1;
+        a.v = Math.round(100 - (100 - limit) * k); a.upd();
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+      say("Volume de " + name + " limitado a " + limit + "% (app novo)", false);
+    } else if (on) {
+      say(name + " abriu em 100%: o teto está no máximo.", true);
+    } else {
+      say(name + " abriu em 100%. Sem o protetor, o volume vai direto ao máximo.", true);
+    }
+  });
 })();
 
 /* ---------------- demonstração do ícone ---------------- */
