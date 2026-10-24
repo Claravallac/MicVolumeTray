@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0A1A33">
 <title>Mic Volume Tray — volume do microfone na bandeja do Windows</title>
-<meta name="description" content="Mostra o volume e o nível da sua voz no ícone da bandeja do Windows, controla o volume de cada app e protege seus ouvidos: apps e jogos novos não começam mais em 100%.">
+<meta name="description" content="Mostra o volume e o nível da sua voz no ícone da bandeja do Windows, ganha um segundo ícone com o volume geral e o de cada app, e protege seus ouvidos: apps e jogos novos não começam mais em 100%.">
 <meta property="og:title" content="Mic Volume Tray">
-<meta property="og:description" content="O volume do microfone no ícone da bandeja do Windows, com volume por app e protetor de ouvidos.">
+<meta property="og:description" content="O volume do microfone no ícone da bandeja do Windows, com painel de volume geral e por app e protetor de ouvidos.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
@@ -38,6 +38,11 @@ a:hover{color:#8FDAFF}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.1rem;letter-spacing:-.01em}
 .brand img{width:36px;height:36px}
+.brand s{position:relative;text-decoration:none;color:var(--ink2);background:linear-gradient(var(--hot),var(--hot)) 0 55%/100% 2px no-repeat;animation:strike .5s .9s ease-out both}
+.brand em{font-style:normal;margin-left:6px;color:var(--signal);display:inline-block;animation:media .5s 1.3s ease-out both}
+@keyframes strike{from{background-size:0 2px}to{background-size:100% 2px}}
+@keyframes media{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
 .nav{display:flex;gap:26px}
 .nav a{color:var(--ink2);text-decoration:none;font-weight:500;font-size:.98rem}
 .nav a:hover{color:var(--ink)}
@@ -237,19 +242,93 @@ a.fly-ic:hover{background:rgba(255,255,255,.12);color:#fff}
 .aw-toast{min-height:1.5em;margin:12px 0 0;font-size:.86rem;color:var(--signal)}
 .aw-toast.bad{color:var(--hot)}
 
+/* ---------- ícone de volume geral (alto-falante) ---------- */
+.new{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--signal);color:#06182E;font:700 .68rem/1.4 var(--font);letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
+.geral-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:center}
+.sp-screen{aspect-ratio:auto;height:430px;min-height:0}
+.flyout.sp-panel{width:min(360px,calc(100% - 28px));padding:0 0 8px;bottom:76px}
+.sp-top{display:flex;align-items:center;gap:2px;padding:10px 12px 0 16px}
+.sp-dev{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem;color:rgba(255,255,255,.66)}
+.sp-master{display:flex;align-items:center;gap:10px;margin:6px 8px 0;padding:8px 14px 8px 4px;border-radius:8px;background:rgba(76,194,255,.19)}
+.sp-btn{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:#fff;cursor:pointer;transition:background .12s}
+.sp-btn:hover{background:rgba(255,255,255,.12)}
+.sp-btn svg{width:18px;height:18px}
+.sp-btn.sp-ic{width:28px;height:28px;color:rgba(255,255,255,.7);text-decoration:none}
+.sp-btn.sp-ic:hover{color:#fff}
+.sp-btn.sp-ic svg{width:16px;height:16px}
+.sp-track{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.sp-track input[type=range]{width:100%}
+.sp-lv{position:absolute;left:9px;right:9px;bottom:1px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;pointer-events:none}
+.sp-lv b{display:block;width:100%;height:100%;background:var(--signal);transform-origin:left center;transform:scaleX(0)}
+.sp-num{flex:none;width:2.2em;text-align:right;font-variant-numeric:tabular-nums;font-size:1.25rem;line-height:1}
+.sp-list{list-style:none;margin:6px 8px 0;padding:0}
+.sp-list li{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 4px;border-radius:8px}
+.sp-list li:hover{background:rgba(255,255,255,.05)}
+.sp-list .sp-num{font-size:.9rem}
+.sp-list li.muted input[type=range]{opacity:.45}
+.sp-list li.muted .sp-btn{color:var(--hot)}
+.sp-app{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--c);color:#fff;font:700 .78rem/1 var(--win)}
+.sp-list li.muted .sp-app{display:none}
+.sp-list li:not(.muted) .sp-mi{display:none}
+.sp-master.muted input[type=range]{opacity:.45}
+.sp-master.muted .sp-btn{color:var(--hot)}
+.sp-master.muted .sp-num{color:rgba(255,255,255,.6)}
+.sp-bar{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px 0 14px;background:rgba(20,28,40,.9);border-top:1px solid rgba(255,255,255,.1);color:#fff;font-family:var(--win)}
+.tray.spk .spk-ic{width:34px;height:30px;margin:0 auto}
+.tray.spk .spk-ic path{stroke-width:2}
+.tray .meter{flex:none}
+.tray.spk.muted .spk-ic{color:var(--mutec)}
+
+.tray.static{cursor:default}
+.sp-note{margin-top:22px}
+
+
+/* ---------- limpeza: ritmo, rótulos e listas curtas ---------- */
+.eyebrow{margin:0 0 10px;color:var(--signal);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+section{padding:80px 0}
+h2{max-width:22ch}
+.sec-lead.tight{margin:0 0 20px;max-width:44ch}
+.feat.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:36px}
+.feat h3{font-size:1.05rem}
+.feat a{white-space:nowrap}
+details.more{margin-top:28px;border-bottom:1px solid var(--line)}
+details.more summary{font-size:1rem;color:var(--signal)}
+.more-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0;padding:0 0 22px;list-style:none;color:var(--ink2);font-size:.95rem}
+.more-list li{padding:10px 0;border-top:1px solid var(--line)}
+.more-list b{display:block;color:var(--ink);font-weight:600}
+.ticks{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;color:var(--ink2)}
+.ticks li{position:relative;padding-left:26px}
+.ticks li::before{content:"";position:absolute;left:3px;top:.45em;width:12px;height:7px;border-left:2px solid var(--signal);border-bottom:2px solid var(--signal);transform:rotate(-45deg)}
+.demo-tools{margin-top:14px}
+.demo-tip{font-size:.9rem;margin:0 0 12px}
+.geral-grid .apps-copy{order:-1}
+.geral-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}
+.apps-grid.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center}
+.steps{gap:32px;margin-top:32px}
+.note{margin-top:32px;font-size:.95rem}
+@media (min-width:941px){
+  .apps-grid.flip .appwin{order:-1}
+}
+@media (max-width:940px){
+  .feat.three,.more-list{grid-template-columns:1fr}
+  section{padding:60px 0}
+}
+
 /* ---------- responsivo ---------- */
 @media (max-width:940px){
   .hero{grid-template-columns:1fr;gap:40px;padding-bottom:56px}
-  .apps-grid{grid-template-columns:1fr;gap:36px}
+  .apps-grid,.apps-grid.flip,.geral-grid{grid-template-columns:1fr;gap:36px}
   .feat{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:560px){
   .nav{gap:16px}
-  .nav a:nth-child(2),.nav a:nth-child(4){display:none}
+  .nav a:nth-child(2),.nav a:nth-child(3),.nav a:nth-child(5){display:none}
   .tb-left,.tb-sys:nth-child(3){display:none}
   .taskbar{justify-content:flex-end}
   .screen{aspect-ratio:auto;height:340px}
+  .screen.sp-screen{height:430px}
+  .sp-bar .tray.static{display:none}
   section{padding:56px 0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -263,9 +342,10 @@ a.fly-ic:hover{background:rgba(255,255,255,.12);color:#fff}
 
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="#"><img src="assets/icon-256.png" alt="" width="36" height="36">Mic Volume Tray</a>
+    <a class="brand" href="#"><img src="assets/icon-256.png" alt="" width="36" height="36"><span aria-label="Mic Volume Tray"><s>Mic</s><em>Media</em> Volume Tray</span></a>
     <nav class="nav" aria-label="Seções">
       <a href="#recursos">Recursos</a>
+      <a href="#geral">Volume geral</a>
       <a href="#apps">Protetor de ouvidos</a>
       <a href="#instalar">Instalar</a>
       <a href="#duvidas">Dúvidas</a>
@@ -293,7 +373,7 @@ a.fly-ic:hover{background:rgba(255,255,255,.12);color:#fff}
           document.getElementById("heroTitle").textContent = t[Math.floor(Math.random() * t.length)];
         })();
         </script>
-        <p class="lead">O Mic Volume Tray mostra o volume e o nível da sua voz direto na barra de tarefas do Windows. Role a roda do mouse para ajustar e clique com o botão do meio para silenciar. E apps e jogos novos não começam mais gritando no seu ouvido: o protetor de ouvidos limita o volume deles.</p>
+        <p class="lead">O volume e o nível da sua voz direto na barra de tarefas do Windows. Role a roda do mouse para ajustar, clique com o botão do meio para silenciar.</p>
         <a class="btn" id="dl" href="#instalar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
           Baixar para Windows
@@ -348,7 +428,7 @@ a.fly-ic:hover{background:rgba(255,255,255,.12);color:#fff}
         </div>
 
         <div class="demo-tools">
-          <p class="demo-tip">Experimente: clique no número para abrir o painel, role a roda do mouse sobre ele, clique nele com o <span class="mclick"><svg viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="25" rx="8.5"/><path d="M10 1.5V10M1.5 11h17" stroke-linecap="round"/><rect class="wheel" x="8" y="3.5" width="4" height="8" rx="2" fill="#4CC2FF" stroke="none"/></svg>botão do meio</span> ou use o controle do painel. No teclado, foque o ícone e use as setas e a tecla <kbd>M</kbd>.</p>
+          <p class="demo-tip">Experimente: clique no número, role a roda do mouse sobre ele ou use as setas e a tecla <kbd>M</kbd>.</p>
           <div class="styles" role="group" aria-label="Estilo da barra no ícone">
             <span>Estilo da barra</span>
             <button class="chip" type="button" data-style="thin" aria-pressed="true">Barra</button>
@@ -359,46 +439,103 @@ a.fly-ic:hover{background:rgba(255,255,255,.12);color:#fff}
             <button class="chip" type="button" data-style="dots" aria-pressed="false">Bolinhas</button>
             <button class="chip" type="button" data-style="mic" aria-pressed="false">Microfone</button>
           </div>
-          <ul class="legend">
-            <li><i class="sw" style="--c:#fff"></i>Número: volume atual</li>
-            <li><i class="sw" style="--c:var(--signal)"></i>Barra: nível da voz</li>
-            <li><i class="sw" style="--c:var(--mutec)"></i>Rosa: microfone mudo</li>
-            <li><i class="sw" style="--c:var(--hot)"></i>Vermelho: som estourando</li>
-          </ul>
         </div>
       </div>
     </div>
 
     <section id="recursos">
-      <h2>Tudo o que você faz com o microfone, sem abrir configurações.</h2>
-      <p class="sec-lead">Fica na bandeja, perto do relógio. O ícone é o próprio painel de controle.</p>
-      <ul class="feat">
-        <li><h3>Protetor de ouvidos</h3><p>Programas e jogos que você nunca abriu antes têm o volume limitado ao teto que você escolher, em vez de começar em 100%. Só baixa, nunca sobe, e depois da primeira vez o app é lembrado. <a href="#apps">Veja como funciona</a>.</p></li>
-        <li><h3>Volume de cada app</h3><p>Uma janela mostra todos os apps tocando agora, cada um com volume e mudo próprios. Abra pelo botão do alto-falante no painel, pelo menu do ícone ou pela tela principal.</p></li>
-        <li><h3>Volume sempre à vista</h3><p>O número no ícone é o volume atual do microfone. Role a roda do mouse sobre ele para subir ou descer.</p></li>
-        <li><h3>Medidor ao vivo</h3><p>Uma barra sob o número acompanha o nível da sua voz. Se o som estourar, o número fica vermelho.</p></li>
-        <li><h3>Mudo com um clique</h3><p>Clique com o botão do meio no ícone para silenciar ou reativar. Um som avisa a mudança e o número fica rosa enquanto o microfone está mudo.</p></li>
-        <li><h3>Troque de microfone</h3><p>Escolha outro microfone pelo menu do ícone, ou abra os dispositivos de gravação do Windows com um clique.</p></li>
-        <li><h3>Ouça como você soa</h3><p>Ative “Ouvir meu microfone” para testar sua voz em tempo real. Use fones para evitar eco.</p></li>
-        <li><h3>Sete estilos de barra</h3><p>Barra, Grossa, Segmentada, Colorida, Central, Bolinhas ou Microfone. Teste todos na demonstração acima.</p></li>
-        <li><h3>Combina com o Windows</h3><p>Segue o tema claro ou escuro e a cor de destaque do sistema. Pode abrir junto com o Windows, só na bandeja.</p></li>
-        <li><h3>Ícone sempre visível</h3><p>Uma opção evita que o Windows esconda o ícone no menu de ícones ocultos.</p></li>
-        <li><h3>Fixe o volume</h3><p>Um botão ao lado do número do volume trava o microfone no nível de agora: nem o Windows nem outros programas conseguem mexer. Clique de novo para soltar.</p></li>
-        <li><h3>Atualização com aviso</h3><p>Ao abrir o programa, inclusive quando o Windows liga, ele procura uma versão nova. Se houver, aparece uma notificação do Windows e uma bolinha vermelha no botão Preferências.</p></li>
+      <p class="eyebrow">Recursos</p>
+      <h2>Tudo do microfone, sem abrir configurações.</h2>
+      <ul class="feat three">
+        <li><h3>Volume sempre à vista</h3><p>O número no ícone é o volume atual. Role a roda do mouse sobre ele para subir ou descer.</p></li>
+        <li><h3>Medidor ao vivo</h3><p>Uma barra acompanha o nível da sua voz e o número fica vermelho se o som estourar.</p></li>
+        <li><h3>Mudo com um clique</h3><p>Botão do meio no ícone ou atalho global, mesmo com um jogo em primeiro plano.</p></li>
+        <li><h3>Volume geral e por app</h3><p>Um segundo ícone, o alto-falante, controla o som do Windows e de cada app. <a href="#geral">Ver painel</a></p></li>
+        <li><h3>Protetor de ouvidos</h3><p>Apps e jogos novos não começam mais em 100%. <a href="#apps">Como funciona</a></p></li>
+        <li><h3>Fixe o volume</h3><p>Trave o microfone no nível de agora com o cadeado do painel. Nada mexe até você soltar.</p></li>
       </ul>
+      <details class="more">
+        <summary>Ver todos os recursos</summary>
+        <ul class="more-list">
+          <li><b>Sete estilos de barra</b> Barra, Grossa, Segmentada, Colorida, Central, Bolinhas ou Microfone.</li>
+          <li><b>Troca de microfone</b> Pelo menu do ícone, com atalho para os dispositivos do Windows.</li>
+          <li><b>Ouvir meu microfone</b> Teste sua voz em tempo real (use fones).</li>
+          <li><b>Roda com ajuste fino</b> Passo de 1 a 10%; Shift para 1%, Ctrl para 10%.</li>
+          <li><b>Volume rápido</b> 0%, 25%, 50%, 75% ou 100% pelo clique direito.</li>
+          <li><b>Mudo ao bloquear a tela</b> Opcional, ao usar Win+L.</li>
+          <li><b>Janela translúcida</b> Material Mica no Windows 11, desligável.</li>
+          <li><b>Combina com o Windows</b> Tema claro, escuro ou automático, com a cor de destaque do sistema.</li>
+          <li><b>Ícone sempre visível</b> Evita que o Windows o esconda na bandeja.</li>
+          <li><b>Atualização com aviso</b> Notificação e bolinha vermelha quando há versão nova.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="geral">
+      <div class="geral-grid">
+        <div class="stage">
+          <div class="screen sp-screen" role="group" aria-label="Demonstração do painel de volume geral">
+            <div class="flyout sp-panel open" id="spPanel">
+              <div class="sp-top">
+                <span class="sp-dev" id="spDev">Alto-falantes (Realtek Audio)</span>
+                <a class="sp-btn sp-ic" href="#apps" title="Volume dos apps" aria-label="Abrir a janela Volume dos apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></a>
+                <span class="sp-btn sp-ic" title="Configurações" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+              </div>
+              <div class="sp-master" id="spMaster">
+                <button class="sp-btn" id="spMute" type="button" aria-pressed="false" aria-label="Silenciar o volume geral"></button>
+                <div class="sp-track"><input id="spVol" type="range" min="0" max="100" value="58" aria-label="Volume geral"><span class="sp-lv" aria-hidden="true"><b id="spLv"></b></span></div>
+                <output class="sp-num" id="spNum" for="spVol">58</output>
+              </div>
+              <ul class="sp-list" id="spList" aria-label="Apps tocando agora"></ul>
+            </div>
+
+            <div class="cursor" id="spCursor" aria-hidden="true">
+              <i class="ring" id="spRing"></i>
+              <svg class="arrow" viewBox="0 0 22 28"><path d="M2 2v21l5.2-4.9 3.6 8.2 3.9-1.7-3.6-8.1 7.3-.3z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span class="cur-wheel" id="spWheel"><svg viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1.5" y="1.5" width="17" height="25" rx="8.5"/><rect class="wheel" x="8" y="4" width="4" height="8" rx="2" fill="#4CC2FF" stroke="none"/></svg>rolar</span>
+            </div>
+
+            <div class="sp-bar">
+              <div class="tray static" aria-hidden="true" title="Microfone: 72%">
+                <span class="num">72</span>
+                <span class="meter s-thin"><b style="clip-path:inset(0 52% 0 0)"></b></span>
+              </div>
+              <div class="tray spk" id="spTray" role="slider" tabindex="0" aria-label="Ícone de volume geral. Setas ajustam o volume, M silencia." aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-expanded="true" title="Volume geral: 58%">
+                <svg class="spk-ic" id="spIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+                <span class="meter s-thin"><b id="spTrayLv"></b></span>
+              </div>
+              <div class="tb-clock" aria-hidden="true"><span class="geralTime">14:32</span><br><span class="geralDate">07/10/2026</span></div>
+            </div>
+          </div>
+          <div class="demo-tools">
+            <p class="demo-tip">Clique no alto-falante, role a roda do mouse sobre ele ou clique com o botão do meio.</p>
+          </div>
+        </div>
+        <div class="apps-copy">
+          <p class="eyebrow">Novo · Volume geral</p>
+                <h2>Um alto-falante ao lado do microfone.</h2>
+          <p class="sec-lead tight">Um clique abre o painel do Windows com o volume geral e, logo abaixo, cada app que está tocando agora.</p>
+          <ul class="ticks">
+            <li>Mudo e volume próprios para cada app, com medidor ao vivo</li>
+            <li>Botões para a janela Volume dos apps e para as Preferências</li>
+            <li>Não quer? Oculte pelo clique direito no ícone</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section id="apps">
-      <h2>Apps e jogos novos não começam mais gritando no seu ouvido.</h2>
-      <p class="sec-lead">O Windows coloca todo programa novo em 100% no mixer. O protetor de ouvidos segura esse primeiro volume no teto que você escolher, e você controla o volume de cada app numa janela só.</p>
-      <div class="apps-grid">
+      <div class="apps-grid flip">
         <div class="apps-copy">
-          <ol class="mini">
-            <li><h3>Escolha o teto</h3><p>Ligue o protetor e defina o volume máximo da primeira vez, por exemplo 30%.</p></li>
-            <li><h3>Abra o jogo</h3><p>Quando um programa que o Mic Volume Tray ainda não conhece abre áudio, o volume dele é baixado até o teto. Um aviso na bandeja diz qual app foi limitado.</p></li>
-            <li><h3>Ele é lembrado</h3><p>Da segunda vez em diante o app é deixado em paz. O protetor só baixa: um volume que já esteja mais baixo que o teto não é mexido.</p></li>
-          </ol>
-          <p class="demo-tip">Experimente ao lado: clique em <strong>Abrir um app novo</strong> com o protetor ligado e depois desligado, e veja a diferença. Os controles de cada app funcionam de verdade.</p>
+          <p class="eyebrow">Protetor de ouvidos</p>
+                <h2>Apps novos não começam mais em 100%.</h2>
+          <p class="sec-lead tight">O Windows coloca todo programa novo em 100% no mixer. O protetor segura esse primeiro volume no teto que você escolher.</p>
+          <ul class="ticks">
+            <li>Escolha o teto, por exemplo 30%</li>
+            <li>O app novo é limitado só na primeira vez e depois é lembrado</li>
+            <li>Só baixa, nunca sobe o volume</li>
+          </ul>
+          <p class="demo-tip">Clique em <strong>Abrir um app novo</strong> com o protetor ligado e desligado.</p>
         </div>
         <div class="appwin" id="appwin" role="group" aria-label="Demonstração da janela Volume dos apps">
           <div class="aw-title"><span>Volume dos apps</span><small>Protetor de ouvidos</small></div>
@@ -417,41 +554,38 @@ a.fly-ic:hover{background:rgba(255,255,255,.12);color:#fff}
     </section>
 
     <section id="instalar">
-      <h2>Instale em menos de um minuto.</h2>
-      <p class="sec-lead">O instalador está em português e não pede permissão de administrador.</p>
+      <p class="eyebrow">Instalar</p>
+      <h2>Pronto em menos de um minuto.</h2>
       <ol class="steps">
-        <li><h3>Baixe o instalador</h3><p>Use o botão <a href="#dl" id="dl2">Baixar para Windows</a>. Ele sempre leva à versão mais recente.</p></li>
-        <li><h3>Abra o arquivo</h3><p>Siga o assistente. Marque “Iniciar com o Windows” se quiser o ícone ativo toda vez que ligar o computador.</p></li>
-        <li><h3>Procure o número na bandeja</h3><p>Ele aparece perto do relógio. Se não aparecer, clique na setinha dos ícones ocultos e arraste o ícone para a barra.</p></li>
+        <li><h3>Baixe</h3><p>Use o botão <a href="#dl" id="dl2">Baixar para Windows</a>. Sempre a versão mais recente.</p></li>
+        <li><h3>Instale</h3><p>Sem permissão de administrador. Marque “Iniciar com o Windows” se quiser.</p></li>
+        <li><h3>Procure na bandeja</h3><p>Perto do relógio. Se sumir, arraste o ícone para fora da setinha.</p></li>
       </ol>
-      <p class="note"><strong>Apareceu “O Windows protegeu seu computador”?</strong> Esse aviso é comum em programas novos. Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</p>
+      <p class="note">Apareceu “O Windows protegeu seu computador”? Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</p>
     </section>
 
     <section id="duvidas">
+      <p class="eyebrow">Dúvidas</p>
       <h2 style="margin-bottom:28px">Dúvidas rápidas</h2>
       <details>
         <summary>Como atualizo para uma versão nova?</summary>
-        <div class="ans"><p>O programa procura versões novas sozinho toda vez que abre, inclusive quando abre junto com o Windows (se a internet ainda não subiu, ele tenta de novo em alguns segundos), e depois a cada 4 horas. Quando houver uma, aparece uma notificação do Windows, uma bolinha vermelha no botão Preferências e o item “Atualizar para a versão…” no menu do ícone. Você também pode ir em Preferências, seção Atualizações, e clicar em Verificar. O instalador fecha o programa, atualiza por cima da versão antiga, mantém suas preferências e abre o programa de novo.</p><p>Se preferir, baixe o instalador mais recente neste site e abra.</p></div>
+        <div class="ans"><p>O programa procura sozinho ao abrir e a cada 4 horas. Quando há uma versão nova, aparece uma notificação e uma bolinha vermelha em Preferências. O instalador atualiza por cima e mantém suas preferências. Você também pode baixar o instalador aqui no site.</p></div>
+      </details>
+      <details>
+        <summary>Para que serve o ícone do alto-falante?</summary>
+        <div class="ans"><p>Mostra o volume geral do Windows e, ao clicar, abre um painel com o volume e o mudo de cada app tocando agora. Para esconder, use “Ocultar este ícone” no clique direito ou desligue em Preferências, seção Volume geral.</p></div>
       </details>
       <details>
         <summary>O que o protetor de ouvidos faz, exatamente?</summary>
-        <div class="ans"><p>Ele guarda a lista dos programas que já tocaram áudio com o Mic Volume Tray aberto. Quando um programa que não está na lista abre áudio, o volume dele no mixer é baixado até o teto que você escolheu (padrão 30%). Depois disso o programa entra na lista e o volume dele nunca mais é mexido pelo protetor. Ele só baixa; se o app já abrir abaixo do teto, nada muda.</p><p>O som do próprio Mic Volume Tray (como “Ouvir meu microfone”) e os sons do sistema ficam de fora.</p></div>
-      </details>
-      <details>
-        <summary>Ao ligar o protetor, ele mexe nos apps que eu já uso?</summary>
-        <div class="ans"><p>Ao ligar, tudo o que está tocando naquele momento é marcado como conhecido, sem alterar o volume. Apps que você já usava, mas que estavam fechados, contam como novos uma vez: se estiverem acima do teto, serão baixados na primeira vez que tocarem. Em Preferências, a opção “Apps já conhecidos” mostra quantos estão na lista e permite esquecê-los todos.</p></div>
-      </details>
-      <details>
-        <summary>Como fixo o volume do microfone?</summary>
-        <div class="ans"><p>Na tela principal, clique no botão “Fixar volume”, ao lado do número do volume. O microfone fica travado no nível de agora e o botão passa a dizer “Volume fixado”; clique de novo para soltar. A mesma opção existe nas Preferências e no menu do ícone.</p></div>
+        <div class="ans"><p>Quando um programa que não está na lista de conhecidos abre áudio, o volume dele é baixado até o seu teto (padrão 30%). Depois ele entra na lista e não é mais mexido. Ao ligar o protetor, tudo o que já está tocando vira conhecido sem mudar de volume. Em Preferências você vê e esquece os apps conhecidos.</p></div>
       </details>
       <details>
         <summary>O ícone sumiu da bandeja. E agora?</summary>
-        <div class="ans"><p>O Windows pode ter movido o ícone para o menu de ícones ocultos (a setinha perto do relógio). Arraste-o de volta para a barra. Para evitar que isso se repita, ative “Manter ícone sempre visível” nas configurações do programa.</p></div>
+        <div class="ans"><p>O Windows pode tê-lo movido para o menu de ícones ocultos, a setinha perto do relógio. Arraste-o de volta ou ative “Manter ícone sempre visível” nas Preferências.</p></div>
       </details>
       <details>
         <summary>Como desinstalo?</summary>
-        <div class="ans"><p>Abra Configurações do Windows, vá em Aplicativos e remova “Mic Volume Tray”. A desinstalação também apaga as preferências e a entrada de inicialização com o Windows.</p></div>
+        <div class="ans"><p>Em Configurações do Windows, vá em Aplicativos e remova “Mic Volume Tray”. As preferências e a entrada de inicialização também são apagadas.</p></div>
       </details>
       <details>
         <summary>Posso iniciar só na bandeja ou desligar algum recurso?</summary>
@@ -459,12 +593,13 @@ a.fly-ic:hover{background:rgba(255,255,255,.12);color:#fff}
           <p>Sim. Adicione estas opções ao atalho do programa:</p>
           <table>
             <tbody>
-              <tr><th><code>--hidden</code></th><td>Inicia só na bandeja, sem abrir a janela de configurações.</td></tr>
-              <tr><th><code>--show</code></th><td>Abre a janela mesmo com “Iniciar minimizado” ativado.</td></tr>
+              <tr><th><code>--hidden</code></th><td>Inicia só na bandeja.</td></tr>
+              <tr><th><code>--show</code></th><td>Abre a janela mesmo com “Iniciar minimizado”.</td></tr>
               <tr><th><code>--no-meter</code></th><td>Desliga o medidor ao vivo.</td></tr>
               <tr><th><code>--no-middle-click</code></th><td>Desliga o mudo no clique do meio.</td></tr>
-              <tr><th><code>--no-wheel</code></th><td>Desliga o ajuste de volume com a roda do mouse.</td></tr>
-              <tr><th><code>--interval=100</code></th><td>Intervalo de atualização em milissegundos, de 20 a 500. Menor deixa mais fluido, mas usa mais CPU.</td></tr>
+              <tr><th><code>--no-wheel</code></th><td>Desliga o volume pela roda do mouse.</td></tr>
+              <tr><th><code>--pin-tray</code></th><td>Mantém o ícone sempre visível.</td></tr>
+              <tr><th><code>--interval=100</code></th><td>Intervalo de atualização em ms (20 a 500).</td></tr>
             </tbody>
           </table>
         </div>
@@ -546,6 +681,16 @@ const REPO_MANUAL = "Claravallac/MicVolumeTray";
     footVer.textContent = "· versão " + ver;
   }).catch(() => {
     rel.innerHTML = 'Não consegui consultar a versão agora. O botão abre a <a href="' + pageLatest + '">página da versão mais recente</a>.';
+  });
+})();
+
+/* ---------------- ao clicar em Baixar, o download começa e a página desce até as instruções de instalação ---------------- */
+(function () {
+  const btn = document.getElementById("dl"), target = document.getElementById("instalar");
+  if (!btn || !target) return;
+  btn.addEventListener("click", () => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 150);
   });
 })();
 
@@ -691,6 +836,237 @@ const REPO_MANUAL = "Claravallac/MicVolumeTray";
       say(name + " abriu em 100%. Sem o protetor, o volume vai direto ao máximo.", true);
     }
   });
+})();
+
+/* ---------------- demonstração: ícone de volume geral (alto-falante) ---------------- */
+(function () {
+  const panel = document.getElementById("spPanel");
+  if (!panel) return;
+  const $ = id => document.getElementById(id);
+  const tray = $("spTray"), icon = $("spIcon"), vol = $("spVol"), num = $("spNum"), mute = $("spMute"), master = $("spMaster");
+  const lv = $("spLv"), trayLv = $("spTrayLv"), list = $("spList"), dev = $("spDev");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DEVICE = "Alto-falantes (Realtek Audio)";
+  const P_BODY = '<path d="M3 10v4h4l5 4V6L7 10H3z"/>';
+  const ICONS = {
+    low: P_BODY + '<path d="M15.5 10a3 3 0 0 1 0 4"/>',
+    high: P_BODY + '<path d="M15.5 10a3 3 0 0 1 0 4"/><path d="M18 7.5a6.5 6.5 0 0 1 0 9"/>',
+    mute: P_BODY + '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'
+  };
+  const glyph = (v, m) => m || v === 0 ? ICONS.mute : v < 34 ? ICONS.low : ICONS.high;
+  const apps = [
+    { n: "Chrome", l: "C", c: "#3B82F6", v: 45, m: false, ph: 0.3 },
+    { n: "Discord", l: "D", c: "#5B6CF0", v: 60, m: false, ph: 2.1 },
+    { n: "Spotify", l: "S", c: "#1FA257", v: 35, m: false, ph: 4.4 },
+    { n: "Counter-Strike 2", l: "C", c: "#D98A1F", v: 28, m: false, ph: 5.7 }
+  ];
+  let v = 58, muted = false, level = 0;
+
+  function paintMaster() {
+    num.textContent = v;
+    vol.value = v; vol.style.setProperty("--p", v + "%");
+    master.classList.toggle("muted", muted);
+    tray.classList.toggle("muted", muted);
+    icon.innerHTML = glyph(v, muted);
+    mute.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + glyph(v, muted) + '</svg>';
+    mute.setAttribute("aria-pressed", muted);
+    mute.setAttribute("aria-label", muted ? "Reativar o volume geral" : "Silenciar o volume geral");
+    tray.title = "Volume geral: " + v + "%" + (muted ? " (mudo)" : "");
+    tray.setAttribute("aria-valuenow", v);
+    tray.setAttribute("aria-valuetext", v + "%" + (muted ? ", mudo" : ""));
+  }
+  const setVol = n => { v = Math.max(0, Math.min(100, Math.round(n))); paintMaster(); };
+  const toggleMute = () => { muted = !muted; paintMaster(); };
+  const setOpen = o => { panel.classList.toggle("open", o); tray.setAttribute("aria-expanded", o); };
+
+  apps.forEach(a => {
+    const li = document.createElement("li");
+    li.innerHTML = '<button type="button" class="sp-btn"><span class="sp-app"></span><svg class="sp-mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS.mute + '</svg></button>' +
+      '<div class="sp-track"><input type="range" min="0" max="100"><span class="sp-lv" aria-hidden="true"><b></b></span></div><output class="sp-num"></output>';
+    const btn = li.querySelector("button"), ic = li.querySelector(".sp-app"), r = li.querySelector("input"), o = li.querySelector("output");
+    ic.textContent = a.l; ic.style.setProperty("--c", a.c);
+    r.setAttribute("aria-label", "Volume de " + a.n);
+    a.lv = li.querySelector(".sp-lv b"); a.r = r; a.btn = btn; a.v0 = a.v;
+    a.upd = () => {
+      r.value = a.v; r.style.setProperty("--p", a.v + "%");
+      o.textContent = a.v;
+      li.classList.toggle("muted", a.m);
+      btn.setAttribute("aria-pressed", a.m);
+      btn.setAttribute("aria-label", (a.m ? "Reativar " : "Silenciar ") + a.n);
+    };
+    r.addEventListener("input", () => { a.v = +r.value; a.upd(); });
+    btn.addEventListener("click", () => { a.m = !a.m; a.upd(); });
+    li.addEventListener("mouseenter", () => { dev.textContent = a.n; });
+    li.addEventListener("mouseleave", () => { dev.textContent = DEVICE; });
+    a.upd();
+    list.appendChild(li);
+  });
+
+  tray.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
+  document.addEventListener("pointerdown", e => { if (panel.classList.contains("open") && !panel.contains(e.target) && !tray.contains(e.target)) setOpen(false); });
+  tray.addEventListener("wheel", e => { e.preventDefault(); setVol(v + (e.deltaY < 0 ? 2 : -2)); }, { passive: false });
+  tray.addEventListener("mousedown", e => { if (e.button === 1) e.preventDefault(); });
+  tray.addEventListener("auxclick", e => { if (e.button === 1) { e.preventDefault(); toggleMute(); } });
+  tray.addEventListener("keydown", e => {
+    const k = e.key;
+    if (k === "Enter" || k === " ") { e.preventDefault(); setOpen(!panel.classList.contains("open")); }
+    else if (k === "Escape") setOpen(false);
+    else if (k === "ArrowUp" || k === "ArrowRight") { e.preventDefault(); setVol(v + 2); }
+    else if (k === "ArrowDown" || k === "ArrowLeft") { e.preventDefault(); setVol(v - 2); }
+    else if (k === "m" || k === "M") { e.preventDefault(); toggleMute(); }
+  });
+  vol.addEventListener("input", () => setVol(+vol.value));
+  mute.addEventListener("click", toggleMute);
+  paintMaster();
+
+  /* relógio real do visitante, igual ao da demonstração principal */
+  const tEls = document.querySelectorAll(".geralTime"), dEls = document.querySelectorAll(".geralDate");
+  const pad = n => String(n).padStart(2, "0");
+  function clock() {
+    const n = new Date();
+    tEls.forEach(e => e.textContent = pad(n.getHours()) + ":" + pad(n.getMinutes()));
+    dEls.forEach(e => e.textContent = pad(n.getDate()) + "/" + pad(n.getMonth() + 1) + "/" + n.getFullYear());
+  }
+  clock(); setInterval(clock, 20000);
+
+  /* medidores ao vivo: música simulada, proporcional ao volume de cada um (parados com movimento reduzido ou fora da tela) */
+  const clip = (b, f) => { b.style.transform = "scaleX(" + Math.max(0, Math.min(1, f)).toFixed(3) + ")"; };
+  const clipB = (b, f) => { b.style.clipPath = "inset(0 " + ((1 - Math.max(0, Math.min(1, f))) * 100).toFixed(1) + "% 0 0)"; };
+  function sig(s, ph) {
+    return Math.max(0, 0.55 + 0.3 * Math.sin(s * 3.1 + ph) + 0.18 * Math.sin(s * 7.7 + ph * 1.7) + 0.1 * Math.sin(s * 13.3 + ph * 0.6));
+  }
+  function frame(ms) {
+    if (!shown) return;
+    const s = ms / 1000;
+    const tgt = muted ? 0 : sig(s, 0) * (v / 100);
+    level += (tgt - level) * (tgt > level ? 0.45 : 0.12);
+    clip(lv, level); clipB(trayLv, level);
+    apps.forEach(a => clip(a.lv, a.m ? 0 : sig(s, a.ph) * (a.v / 100)));
+    requestAnimationFrame(frame);
+  }
+  let shown = false;
+  if (reduce) { clipB(trayLv, 0.5); clip(lv, 0.5); apps.forEach(a => clip(a.lv, a.m ? 0 : 0.5 * a.v / 100)); }
+  else new IntersectionObserver(es => {
+    const was = shown; shown = es[0].isIntersecting;
+    if (shown && !was && !document.hidden) requestAnimationFrame(frame);
+  }, { threshold: .1 }).observe(panel.parentElement);
+
+  /* ---------- cursor animado: mostra como usar o painel, em loop ----------
+     Para quando a pessoa interage e volta depois de 12 s parada. */
+  if (reduce) return;
+  const screen = panel.parentElement, cursor = $("spCursor"), ring = $("spRing"), curWheel = $("spWheel");
+  let token = 0, vis = false, idle = null, pos = { x: 0, y: 0 };
+  const CANCEL = { cancelled: true };
+  setOpen(false);
+  const sleep = (ms, my) => new Promise((res, rej) => setTimeout(() => token === my ? res() : rej(CANCEL), ms));
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  function tween(ms, my, fn) {
+    return new Promise((res, rej) => {
+      const t0 = performance.now();
+      (function step(now) {
+        if (token !== my) return rej(CANCEL);
+        const k = Math.min(1, (now - t0) / ms);
+        fn(ease(k));
+        k < 1 ? requestAnimationFrame(step) : res();
+      })(t0);
+    });
+  }
+  const place = (x, y) => { pos = { x, y }; cursor.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)"; };
+  const moveTo = (x, y, ms, my) => { const a = { ...pos }; return tween(ms, my, e => place(a.x + (x - a.x) * e, a.y + (y - a.y) * e)); };
+  function rel(el, fx, fy) {
+    const s = screen.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { x: r.left - s.left + r.width * (fx == null ? .5 : fx), y: r.top - s.top + r.height * (fy == null ? .5 : fy) };
+  }
+  function thumb(input, n) {
+    const s = screen.getBoundingClientRect(), r = input.getBoundingClientRect();
+    return { x: r.left - s.left + 9 + (r.width - 18) * n / 100, y: r.top - s.top + r.height / 2 };
+  }
+  async function click(my) {
+    cursor.classList.add("down"); ring.classList.remove("ping"); void ring.offsetWidth; ring.classList.add("ping");
+    await sleep(130, my); cursor.classList.remove("down");
+  }
+  async function drag(input, from, to, my, ms) {
+    let p = thumb(input, from);
+    await moveTo(p.x, p.y, 800, my);
+    cursor.classList.add("down"); panel.classList.add("grab");
+    await sleep(180, my);
+    const x0 = p.x, x1 = thumb(input, to).x;
+    await tween(ms || 900, my, e => { place(x0 + (x1 - x0) * e, pos.y); setX(from + (to - from) * e); });
+    cursor.classList.remove("down"); panel.classList.remove("grab");
+    await sleep(500, my);
+  }
+  let setX = () => {};
+
+  async function scene(my) {
+    setOpen(false); muted = false; setVol(58);
+    apps.forEach(a => { a.v = a.v0; a.m = false; a.upd(); });
+    tray.classList.remove("sim", "press"); curWheel.classList.remove("on");
+    const sr = screen.getBoundingClientRect();
+    place(sr.width * .3, sr.height * .25);
+    cursor.classList.add("show");
+    await sleep(600, my);
+
+    // 1) clica no alto-falante: o painel abre
+    let p = rel(tray);
+    await moveTo(p.x + 4, p.y + 4, 1000, my);
+    tray.classList.add("sim"); await sleep(350, my);
+    tray.classList.add("press"); await click(my); tray.classList.remove("press");
+    setOpen(true); tray.classList.remove("sim");
+    await sleep(900, my);
+
+    // 2) arrasta o volume geral
+    setX = n => setVol(n);
+    await drag(vol, v, 26, my, 1000);
+
+    // 3) silencia e reativa um app
+    const sp = apps[2];
+    p = rel(sp.btn);
+    await moveTo(p.x + 3, p.y + 3, 800, my);
+    await sleep(250, my); await click(my); sp.m = true; sp.upd();
+    await sleep(1100, my);
+    await click(my); sp.m = false; sp.upd();
+    await sleep(500, my);
+
+    // 4) ajusta o volume do Discord
+    const dc = apps[1];
+    setX = n => { dc.v = Math.round(n); dc.upd(); };
+    await drag(dc.r, dc.v, 22, my, 900);
+
+    // 5) roda do mouse sobre o ícone
+    p = rel(tray);
+    await moveTo(p.x + 4, p.y + 4, 900, my);
+    tray.classList.add("sim"); await sleep(300, my);
+    curWheel.classList.add("on");
+    for (let i = 0; i < 12; i++) { setVol(v + 2); await sleep(95, my); }
+    await sleep(350, my);
+    for (let i = 0; i < 4; i++) { setVol(v - 2); await sleep(95, my); }
+    await sleep(400, my);
+    curWheel.classList.remove("on"); tray.classList.remove("sim");
+    await sleep(400, my);
+
+    // 6) clica fora e o painel fecha
+    await moveTo(sr.width * .3, sr.height * .3, 1000, my);
+    await sleep(250, my); await click(my);
+    setOpen(false);
+    await sleep(1000, my);
+    cursor.classList.remove("show");
+    await sleep(1800, my);
+  }
+  async function loop(my) {
+    while (token === my) {
+      try { await scene(my); } catch (e) { if (e === CANCEL) return; throw e; }
+    }
+  }
+  function start() { if (!vis || document.hidden) return; const my = ++token; loop(my); }
+  function stop() { token++; cursor.classList.remove("show", "down"); curWheel.classList.remove("on"); tray.classList.remove("sim", "press"); panel.classList.remove("grab"); }
+  function userTook() { stop(); clearTimeout(idle); idle = setTimeout(() => { idle = null; start(); }, 12000); }
+  ["pointerdown", "wheel", "keydown"].forEach(ev => screen.addEventListener(ev, userTook, { capture: true, passive: true }));
+  new IntersectionObserver(es => {
+    vis = es[0].isIntersecting;
+    if (vis && !idle) start();
+    else if (!vis) { stop(); clearTimeout(idle); idle = null; }
+  }, { threshold: .4 }).observe(screen);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (!idle) start(); });
 })();
 
 /* ---------------- demonstração do ícone ---------------- */
